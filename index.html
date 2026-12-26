@@ -1,1 +1,310 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waffarly — وفّرلي</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f7f7f2;color:#17251b}header{padding:28px 20px;background:#176b3a;color:#fff}main{max-width:900px;margin:auto;padding:20px}input{width:100%;padding:14px;font-size:18px;border:1px solid #ccc;border-radius:12px;box-sizing:border-box}.note{background:#fff3cd;padding:12px;border-radius:12px}.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0001}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #eee;text-align:right}.best{background:#e6f6ec;font-weight:700}</style></head><body><header><h1>Waffarly — وفّرلي</h1><p>مقارنة أسعار السوبر ماركت بسعر الوحدة، مش بسعر العبوة.</p></header><main><p class="note">تنبيه: الأسعار تجريبية وليست حقيقية، وأسماء المتاجر وهمية.</p><input id="q" placeholder="ابحث عن منتج… مثال: لبن"><div id="out"></div></main><script>const DATA=[{"store": "أسواق البركة", "product": "أرز أبيض", "price": "140.0", "unit": "10 كجم", "effective_price": "126.0", "unit_price": "12.6", "base_unit": "كجم", "rank_in_product": "1", "is_cheapest": "yes"}, {"store": "سوبر ماركت النور", "product": "أرز أبيض", "price": "70.0", "unit": "٥ كجم", "effective_price": "65.0", "unit_price": "13.0", "base_unit": "كجم", "rank_in_product": "2", "is_cheapest": ""}, {"store": "هايبر المدينة", "product": "أرز أبيض", "price": "68.0", "unit": "5 كجم", "effective_price": "68.0", "unit_price": "13.6", "base_unit": "كجم", "rank_in_product": "3", "is_cheapest": ""}, {"store": "متجر السلام", "product": "أرز أبيض", "price": "15.0", "unit": "1 كجم", "effective_price": "15.0", "unit_price": "15.0", "base_unit": "كجم", "rank_in_product": "4", "is_cheapest": ""}, {"store": "هايبر المدينة", "product": "زيت نباتي", "price": "85.0", "unit": "1.8 لتر", "effective_price": "80.75", "unit_price": "44.86", "base_unit": "لتر", "rank_in_product": "1", "is_cheapest": "yes"}, {"store": "سوبر ماركت النور", "product": "زيت نباتي", "price": "45.0", "unit": "2x٥٠٠مل", "effective_price": "45.0", "unit_price": "45.0", "base_unit": "لتر", "rank_in_product": "2", "is_cheapest": ""}, {"store": "متجر السلام", "product": "زيت نباتي", "price": "48.0", "unit": "1 لتر", "effective_price": "48.0", "unit_price": "48.0", "base_unit": "لتر", "rank_in_product": "3", "is_cheapest": ""}, {"store": "أسواق البركة", "product": "زيت نباتي", "price": "44.0", "unit": "900 مل", "effective_price": "44.0", "unit_price": "48.89", "base_unit": "لتر", "rank_in_product": "4", "is_cheapest": ""}, {"store": "أسواق البركة", "product": "سكر أبيض", "price": "35.0", "unit": "1 كجم", "effective_price": "31.5", "unit_price": "31.5", "base_unit": "كجم", "rank_in_product": "1", "is_cheapest": "yes"}, {"store": "هايبر المدينة", "product": "سكر أبيض", "price": "165.0", "unit": "5 كجم", "effective_price": "165.0", "unit_price": "33.0", "base_unit": "كجم", "rank_in_product": "2", "is_cheapest": ""}, {"store": "متجر السلام", "product": "سكر أبيض", "price": "34.0", "unit": "1 كجم", "effective_price": "34.0", "unit_price": "34.0", "base_unit": "كجم", "rank_in_product": "3", "is_cheapest": ""}, {"store": "سوبر ماركت النور", "product": "سكر أبيض", "price": "36.0", "unit": "1 كجم", "effective_price": "36.0", "unit_price": "36.0", "base_unit": "كجم", "rank_in_product": "4", "is_cheapest": ""}, {"store": "متجر السلام", "product": "علبة تونة", "price": "27.0", "unit": "170 جم", "effective_price": "13.5", "unit_price": "79.41", "base_unit": "كجم", "rank_in_product": "1", "is_cheapest": "yes"}, {"store": "أسواق البركة", "product": "علبة تونة", "price": "24.0", "unit": "170 جم", "effective_price": "24.0", "unit_price": "141.18", "base_unit": "كجم", "rank_in_product": "2", "is_cheapest": ""}, {"store": "سوبر ماركت النور", "product": "علبة تونة", "price": "25.0", "unit": "١٧٠ جم", "effective_price": "25.0", "unit_price": "147.06", "base_unit": "كجم", "rank_in_product": "3", "is_cheapest": ""}, {"store": "هايبر المدينة", "product": "علبة تونة", "price": "23.0", "unit": "140 جم", "effective_price": "23.0", "unit_price": "164.29", "base_unit": "كجم", "rank_in_product": "4", "is_cheapest": ""}, {"store": "سوبر ماركت النور", "product": "لبن كامل الدسم", "price": "30.0", "unit": "١ لتر", "effective_price": "27.0", "unit_price": "27.0", "base_unit": "لتر", "rank_in_product": "1", "is_cheapest": "yes"}, {"store": "هايبر المدينة", "product": "لبن كامل الدسم", "price": "55.0", "unit": "2x١ لتر", "effective_price": "55.0", "unit_price": "27.5", "base_unit": "لتر", "rank_in_product": "2", "is_cheapest": ""}, {"store": "متجر السلام", "product": "لبن كامل الدسم", "price": "32.0", "unit": "1 لتر", "effective_price": "32.0", "unit_price": "32.0", "base_unit": "لتر", "rank_in_product": "3", "is_cheapest": ""}, {"store": "أسواق البركة", "product": "لبن كامل الدسم", "price": "29.0", "unit": "900 مل", "effective_price": "29.0", "unit_price": "32.22", "base_unit": "لتر", "rank_in_product": "4", "is_cheapest": ""}, {"store": "هايبر المدينة", "product": "مكرونة", "price": "40.0", "unit": "1 كجم", "effective_price": "40.0", "unit_price": "40.0", "base_unit": "كجم", "rank_in_product": "1", "is_cheapest": "yes"}, {"store": "أسواق البركة", "product": "مكرونة", "price": "21.0", "unit": "500 جم", "effective_price": "21.0", "unit_price": "42.0", "base_unit": "كجم", "rank_in_product": "2", "is_cheapest": ""}, {"store": "سوبر ماركت النور", "product": "مكرونة", "price": "22.0", "unit": "500 جم", "effective_price": "22.0", "unit_price": "44.0", "base_unit": "كجم", "rank_in_product": "3", "is_cheapest": ""}, {"store": "متجر السلام", "product": "مكرونة", "price": "20.0", "unit": "400 جم", "effective_price": "20.0", "unit_price": "50.0", "base_unit": "كجم", "rank_in_product": "4", "is_cheapest": ""}];const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();function render(){const q=norm(document.getElementById('q').value);const groups={};DATA.filter(r=>!q||norm(r.product).includes(q)).forEach(r=>{(groups[r.product]??=[]).push(r)});document.getElementById('out').innerHTML=Object.entries(groups).map(([p,rs])=>`<section class="card"><h2>${p}</h2><table><tr><th>المتجر</th><th>العبوة</th><th>السعر الفعلي</th><th>سعر الوحدة</th></tr>${rs.sort((a,b)=>a.rank_in_product-b.rank_in_product).map(r=>`<tr class="${r.is_cheapest?'best':''}"><td>${r.store}${r.is_cheapest?' 🏆 الأوفر':''}</td><td>${r.unit}</td><td>${r.effective_price} ج</td><td>${r.unit_price} ج/${r.base_unit}</td></tr>`).join('')}</table></section>`).join('')||'<p>لا توجد نتائج.</p>'}document.getElementById('q').addEventListener('input',render);render();</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waffarly — وفّرلي</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f7f7f2;color:#17251b}
+header{padding:28px 20px;background:#176b3a;color:#fff}
+main{max-width:900px;margin:auto;padding:20px}
+input,select,textarea{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:12px;box-sizing:border-box;background:#fff}
+label{font-size:14px;font-weight:600;display:block;margin:10px 0 4px}
+button{padding:12px 18px;font-size:16px;border:0;border-radius:12px;background:#176b3a;color:#fff;cursor:pointer}
+button.secondary{background:#e8ece8;color:#17251b}
+button.danger{background:#b3261e}
+.note{background:#fff3cd;padding:12px;border-radius:12px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0001}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}
+.best{background:#e6f6ec;font-weight:700}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.demo{background:#fff3cd;color:#7a5b00}
+.badge.stale{background:#fde8e8;color:#b3261e}
+.badge.real{background:#e6f6ec;color:#176b3a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}table{font-size:13px}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.small{font-size:13px;color:#555}
+.warn{background:#fde8e8;padding:10px;border-radius:12px;display:none}
+#livePrice{background:#e6f6ec;padding:10px;border-radius:12px;font-weight:700;margin-top:12px}
+details.card summary{cursor:pointer;font-size:20px;font-weight:700}
+</style></head><body>
+<header><h1>Waffarly — وفّرلي</h1><p>مقارنة أسعار السوبر ماركت بسعر الوحدة، مش بسعر العبوة.</p></header>
+<main>
+<p class="note" id="demoNote">تنبيه: الأسعار المعلّمة «تجريبي» ليست حقيقية، وأسماء المتاجر وهمية. الأسعار الحقيقية تظهر بتاريخ رصدها ومصدرها.</p>
+<input id="q" placeholder="ابحث عن منتج… مثال: لبن">
+<div id="out"></div>
+
+<details class="card" id="adminBox">
+<summary>🛠 لوحة إدخال الأسعار</summary>
+<p class="small">البيانات بتتحفظ في متصفحك (localStorage). صدّر JSON للنسخ الاحتياطي أو النقل لجهاز تاني، واستورده هناك.</p>
+<form id="entryForm">
+<div class="grid">
+<div><label>المنتج</label><select id="fProduct"></select></div>
+<div><label>أو منتج جديد</label><input id="fNewProduct" placeholder="اسم منتج جديد (اختياري)"></div>
+<div><label>المتجر</label><select id="fStore"></select></div>
+<div><label>أو متجر جديد</label><input id="fNewStore" placeholder="اسم متجر جديد (اختياري)"></div>
+<div><label>السعر بالجنيه *</label><input id="fPrice" type="number" step="0.01" min="0" required placeholder="مثال: 32"></div>
+<div><label>حجم العبوة *</label><input id="fPack" required placeholder="مثال: 900 مل أو 2x500مل أو 1 كجم"></div>
+<div><label>نوع الخصم</label><select id="fDiscountType">
+<option value="">بدون خصم</option><option value="percentage">نسبة %</option>
+<option value="fixed">مبلغ ثابت</option><option value="buy1get1">اشتري واحد وخد التاني</option></select></div>
+<div><label>قيمة الخصم</label><input id="fDiscountValue" type="number" step="0.01" min="0" placeholder="10"></div>
+<div><label>تاريخ الرصد *</label><input id="fDate" type="date" required></div>
+<div><label>المصدر</label><select id="fSource">
+<option value="in_store">من الرف في المتجر</option><option value="flyer">مجلة عروض</option>
+<option value="website">موقع</option><option value="receipt">فاتورة</option></select></div>
+</div>
+<label>ملاحظة (اختياري)</label><input id="fNote" placeholder="رابط أو ملاحظة">
+<div id="livePrice">سعر الوحدة هيظهر هنا وانت بتكتب…</div>
+<p class="warn" id="devWarn"></p>
+<label style="font-weight:400"><input type="checkbox" id="fTour" style="width:auto"> وضع جولة متجر: خلي المتجر والتاريخ والمصدر ثابتين بعد الحفظ عشان تدخل منتج ورا منتج</label>
+<div class="row">
+<button type="submit" id="saveBtn">حفظ السعر</button>
+<button type="button" class="secondary" id="cancelEdit" style="display:none">إلغاء التعديل</button>
+</div>
+</form>
+
+<h3>سجلات الأسعار</h3>
+<input id="adminQ" placeholder="ابحث في السجلات… منتج أو متجر">
+<div id="entries"></div>
+
+<h3>محتاج تحديث (أقدم من 14 يوم)</h3>
+<div id="needsUpdate"></div>
+
+<h3>نسخ احتياطي</h3>
+<div class="row">
+<button type="button" id="exportBtn">تصدير JSON</button>
+<label class="secondary" style="padding:12px 18px;border-radius:12px;background:#e8ece8;cursor:pointer;font-size:16px">استيراد JSON
+<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label>
+<button type="button" class="danger" id="resetBtn">رجوع للبيانات التجريبية</button>
+</div>
+</details>
+<p class="small">الأسعار مرصودة يدويًا بالتاريخ الظاهر، وقد تختلف بالفرع، وليست عرض بيع ملزمًا.</p>
+</main>
+<script>
+const SEED_ROWS=[{"store": "سوبر ماركت النور", "product": "لبن كامل الدسم", "price": "٣٠", "unit": "١ لتر", "discount_type": "percentage", "discount_value": "10"}, {"store": "متجر السلام", "product": "لبن كامل الدسم", "price": "32", "unit": "1 لتر", "discount_type": "", "discount_value": ""}, {"store": "هايبر المدينة", "product": "لبن كامل الدسم", "price": "٥٥", "unit": "2x١ لتر", "discount_type": "", "discount_value": ""}, {"store": "أسواق البركة", "product": "لبن كامل الدسم", "price": "29", "unit": "900 مل", "discount_type": "", "discount_value": ""}, {"store": "سوبر ماركت النور", "product": "زيت نباتي", "price": "٤٥", "unit": "2x٥٠٠مل", "discount_type": "", "discount_value": ""}, {"store": "متجر السلام", "product": "زيت نباتي", "price": "48", "unit": "1 لتر", "discount_type": "", "discount_value": ""}, {"store": "هايبر المدينة", "product": "زيت نباتي", "price": "85", "unit": "1.8 لتر", "discount_type": "percentage", "discount_value": "5"}, {"store": "أسواق البركة", "product": "زيت نباتي", "price": "44", "unit": "900 مل", "discount_type": "", "discount_value": ""}, {"store": "سوبر ماركت النور", "product": "أرز أبيض", "price": "٧٠", "unit": "٥ كجم", "discount_type": "fixed", "discount_value": "5"}, {"store": "متجر السلام", "product": "أرز أبيض", "price": "15", "unit": "1 كجم", "discount_type": "", "discount_value": ""}, {"store": "هايبر المدينة", "product": "أرز أبيض", "price": "68", "unit": "5 كجم", "discount_type": "", "discount_value": ""}, {"store": "أسواق البركة", "product": "أرز أبيض", "price": "140", "unit": "10 كجم", "discount_type": "percentage", "discount_value": "10"}, {"store": "سوبر ماركت النور", "product": "علبة تونة", "price": "٢٥", "unit": "١٧٠ جم", "discount_type": "", "discount_value": ""}, {"store": "متجر السلام", "product": "علبة تونة", "price": "27", "unit": "170 جم", "discount_type": "buy1get1", "discount_value": ""}, {"store": "هايبر المدينة", "product": "علبة تونة", "price": "23", "unit": "140 جم", "discount_type": "", "discount_value": ""}, {"store": "أسواق البركة", "product": "علبة تونة", "price": "24", "unit": "170 جم", "discount_type": "", "discount_value": ""}, {"store": "سوبر ماركت النور", "product": "سكر أبيض", "price": "36", "unit": "1 كجم", "discount_type": "", "discount_value": ""}, {"store": "متجر السلام", "product": "سكر أبيض", "price": "34", "unit": "1 كجم", "discount_type": "", "discount_value": ""}, {"store": "هايبر المدينة", "product": "سكر أبيض", "price": "165", "unit": "5 كجم", "discount_type": "", "discount_value": ""}, {"store": "أسواق البركة", "product": "سكر أبيض", "price": "35", "unit": "1 كجم", "discount_type": "percentage", "discount_value": "10"}, {"store": "سوبر ماركت النور", "product": "مكرونة", "price": "22", "unit": "500 جم", "discount_type": "", "discount_value": ""}, {"store": "متجر السلام", "product": "مكرونة", "price": "20", "unit": "400 جم", "discount_type": "", "discount_value": ""}, {"store": "هايبر المدينة", "product": "مكرونة", "price": "40", "unit": "1 كجم", "discount_type": "", "discount_value": ""}, {"store": "أسواق البركة", "product": "مكرونة", "price": "21", "unit": "500 جم", "discount_type": "", "discount_value": ""}]
+;
+const KEY='waffarly_v1';
+const SOURCE_AR={in_store:'من الرف',flyer:'مجلة عروض',website:'موقع',receipt:'فاتورة',demo:'تجريبي'};
+const norm=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+const arNum=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const uid=()=> 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+const today=()=>new Date().toISOString().slice(0,10);
+
+function parsePack(text){
+  const t=arNum(text).replace(/\s+/g,' ').trim();
+  const m=t.match(/^(?:(\d+(?:\.\d+)?)\s*[x×]\s*)?(\d+(?:\.\d+)?)\s*(لتر|مل|كجم|جم|قطعة|قطعه)$/);
+  if(!m) return null;
+  const mult=m[1]?parseFloat(m[1]):1, qty=parseFloat(m[2])*mult, unit=m[3];
+  if(unit==='لتر') return {quantity:qty,base:'لتر'};
+  if(unit==='مل') return {quantity:qty/1000,base:'لتر'};
+  if(unit==='كجم') return {quantity:qty,base:'كجم'};
+  if(unit==='جم') return {quantity:qty/1000,base:'كجم'};
+  return {quantity:qty,base:'قطعة'};
+}
+function effective(price,type,value){
+  if(type==='percentage') return price*(1-(value||0)/100);
+  if(type==='fixed') return Math.max(0,price-(value||0));
+  if(type==='buy1get1') return price/2;
+  return price;
+}
+function compute(e){
+  const p=parsePack(e.pack_size_text); if(!p||!(e.price>0)) return null;
+  const eff=effective(e.price,e.discount_type,e.discount_value);
+  return {pack_quantity:p.quantity,base_unit:p.base,effective_price:eff,unit_price:eff/p.quantity};
+}
+function seedDB(){
+  const products=[],stores=[],entries=[];
+  const pid={},sid={};
+  SEED_ROWS.forEach((r,i)=>{
+    if(!pid[r.product]){pid[r.product]='p'+(products.length+1);products.push({id:pid[r.product],name_ar:r.product,brand:'',category:'',base_unit:'',product_key:norm(r.product)});}
+    if(!sid[r.store]){sid[r.store]='s'+(stores.length+1);stores.push({id:sid[r.store],name_ar:r.store,is_real_name:false,area:''});}
+    entries.push({id:'demo-'+(i+1),product_id:pid[r.product],store_id:sid[r.store],
+      price:parseFloat(arNum(r.price)),pack_size_text:r.unit,
+      discount_type:r.discount_type||'',discount_value:r.discount_value?parseFloat(arNum(r.discount_value)):null,
+      observed_at:'2026-12-24',source:'demo',source_note:'',is_demo:true,
+      created_at:'2026-12-24T00:00:00',updated_at:'2026-12-24T00:00:00'});
+  });
+  return {version:1,products,stores,entries};
+}
+let DB;
+try{ DB=JSON.parse(localStorage.getItem(KEY))||seedDB(); }catch(e){ DB=seedDB(); }
+function save(){ localStorage.setItem(KEY,JSON.stringify(DB)); }
+save();
+const prodName=id=>(DB.products.find(p=>p.id===id)||{}).name_ar||'؟';
+const storeName=id=>(DB.stores.find(s=>s.id===id)||{}).name_ar||'؟';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toFixed(2).replace(/\.00$/,'');
+const ageDays=d=>Math.floor((new Date(today())-new Date(d))/86400000);
+
+/* العرض: أحدث سجل لكل منتج×متجر، والحقيقي يخفي التجريبي لنفس الزوج */
+function displayedEntries(){
+  const byPair={};
+  DB.entries.forEach(e=>{const k=e.product_id+'|'+e.store_id;(byPair[k]??=[]).push(e);});
+  return Object.values(byPair).map(list=>{
+    const real=list.filter(e=>!e.is_demo);
+    const pool=real.length?real:list;
+    return pool.slice().sort((a,b)=>b.observed_at.localeCompare(a.observed_at)||b.created_at.localeCompare(a.created_at))[0];
+  }).filter(e=>compute(e));
+}
+function render(){
+  const q=norm(document.getElementById('q').value);
+  const rows=displayedEntries().filter(e=>!q||norm(prodName(e.product_id)).includes(q));
+  document.getElementById('demoNote').style.display=rows.some(e=>e.is_demo)?'':'none';
+  const groups={};
+  rows.forEach(e=>{(groups[e.product_id]??=[]).push(e);});
+  document.getElementById('out').innerHTML=Object.entries(groups).map(([pid2,list])=>{
+    const sorted=list.slice().sort((a,b)=>compute(a).unit_price-compute(b).unit_price);
+    const fresh=sorted.filter(e=>ageDays(e.observed_at)<=30);
+    const best=(fresh[0]||sorted[0]);
+    return `<section class="card"><h2>${esc(prodName(pid2))}</h2><table>
+    <tr><th>المتجر</th><th>العبوة</th><th>السعر الفعلي</th><th>سعر الوحدة</th><th>الرصد</th></tr>
+    ${sorted.map(e=>{const c=compute(e),stale=ageDays(e.observed_at)>30;return `<tr class="${e===best?'best':''}">
+      <td>${esc(storeName(e.store_id))}${e===best?' 🏆 الأوفر':''}</td><td>${esc(e.pack_size_text)}</td>
+      <td>${fmt(c.effective_price)} ج</td><td>${fmt(c.unit_price)} ج/${c.base_unit}</td>
+      <td>${e.is_demo?'<span class="badge demo">تجريبي</span>':`<span class="badge real">حقيقي</span> ${esc(e.observed_at)} · ${SOURCE_AR[e.source]||''}`}
+      ${stale&&!e.is_demo?`<span class="badge stale">قديم — آخر تحديث ${esc(e.observed_at)}</span>`:''}</td></tr>`;}).join('')}
+    </table></section>`;
+  }).join('')||'<p>لا توجد نتائج.</p>';
+  renderAdmin();
+}
+let editingId=null;
+function fillSelects(){
+  const fp=document.getElementById('fProduct'),fs=document.getElementById('fStore');
+  const pv=fp.value,sv=fs.value;
+  fp.innerHTML=DB.products.map(p=>`<option value="${p.id}">${esc(p.name_ar)}</option>`).join('');
+  fs.innerHTML=DB.stores.map(s=>`<option value="${s.id}">${esc(s.name_ar)}</option>`).join('');
+  if(pv)fp.value=pv; if(sv)fs.value=sv;
+}
+function renderAdmin(){
+  fillSelects();
+  const q=norm(document.getElementById('adminQ').value);
+  const list=DB.entries.slice().sort((a,b)=>b.observed_at.localeCompare(a.observed_at))
+    .filter(e=>!q||norm(prodName(e.product_id)).includes(q)||norm(storeName(e.store_id)).includes(q));
+  document.getElementById('entries').innerHTML=list.length?`<table>
+    <tr><th>المنتج</th><th>المتجر</th><th>السعر</th><th>العبوة</th><th>سعر الوحدة</th><th>التاريخ/المصدر</th><th></th></tr>
+    ${list.map(e=>{const c=compute(e);return `<tr><td>${esc(prodName(e.product_id))}</td><td>${esc(storeName(e.store_id))}</td>
+    <td>${fmt(e.price)} ج</td><td>${esc(e.pack_size_text)}</td><td>${c?fmt(c.unit_price)+' ج/'+c.base_unit:'—'}</td>
+    <td>${esc(e.observed_at)} · ${SOURCE_AR[e.source]||e.source} ${e.is_demo?'<span class="badge demo">تجريبي</span>':''}</td>
+    <td><button type="button" class="secondary" onclick="editEntry('${e.id}')">تعديل</button>
+    <button type="button" class="danger" onclick="deleteEntry('${e.id}')">حذف</button></td></tr>`;}).join('')}</table>`
+    :'<p>لا توجد سجلات.</p>';
+  const latest={};
+  DB.entries.filter(e=>!e.is_demo).forEach(e=>{const k=e.product_id+'|'+e.store_id;
+    if(!latest[k]||e.observed_at>latest[k].observed_at)latest[k]=e;});
+  const stale=Object.values(latest).filter(e=>ageDays(e.observed_at)>14)
+    .sort((a,b)=>a.observed_at.localeCompare(b.observed_at));
+  document.getElementById('needsUpdate').innerHTML=stale.length?
+    '<ul>'+stale.map(e=>`<li>${esc(prodName(e.product_id))} — ${esc(storeName(e.store_id))}: آخر رصد ${esc(e.observed_at)} (${ageDays(e.observed_at)} يوم)</li>`).join('')+'</ul>'
+    :'<p>مفيش أسعار حقيقية أقدم من 14 يوم.</p>';
+}
+function formEntry(){
+  return {price:parseFloat(document.getElementById('fPrice').value),
+    pack_size_text:document.getElementById('fPack').value.trim(),
+    discount_type:document.getElementById('fDiscountType').value,
+    discount_value:document.getElementById('fDiscountValue').value?parseFloat(document.getElementById('fDiscountValue').value):null};
+}
+function liveUpdate(){
+  const e=formEntry(),c=compute(e),box=document.getElementById('livePrice'),warn=document.getElementById('devWarn');
+  box.textContent=c?`سعر الوحدة: ${fmt(c.unit_price)} ج/${c.base_unit} (الفعلي ${fmt(c.effective_price)} ج لـ ${c.pack_quantity} ${c.base_unit})`
+    :'اكتب السعر وحجم العبوة بصيغة مفهومة (مثال: 900 مل، 2x500مل، 1 كجم) عشان يتحسب سعر الوحدة.';
+  warn.style.display='none';
+  if(c){
+    const pid2=document.getElementById('fProduct').value;
+    const prev=DB.entries.filter(x=>x.product_id===pid2&&x.id!==editingId&&compute(x))
+      .sort((a,b)=>b.observed_at.localeCompare(a.observed_at))[0];
+    if(prev){const pu=compute(prev).unit_price;
+      if(pu>0&&Math.abs(c.unit_price-pu)/pu>0.4){
+        warn.textContent=`تنبيه: سعر الوحدة ده مختلف ${Math.round(Math.abs(c.unit_price-pu)/pu*100)}% عن آخر سعر لنفس المنتج (${fmt(pu)} ج). اتأكد إنه مش غلطة إدخال.`;
+        warn.style.display='block';}}
+  }
+}
+['fPrice','fPack','fDiscountType','fDiscountValue','fProduct'].forEach(id=>
+  document.getElementById(id).addEventListener('input',liveUpdate));
+
+document.getElementById('entryForm').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const newP=document.getElementById('fNewProduct').value.trim();
+  const newS=document.getElementById('fNewStore').value.trim();
+  let pid2=document.getElementById('fProduct').value, sid2=document.getElementById('fStore').value;
+  if(newP){pid2=uid();DB.products.push({id:pid2,name_ar:newP,brand:'',category:'',base_unit:'',product_key:norm(newP)});}
+  if(newS){sid2=uid();DB.stores.push({id:sid2,name_ar:newS,is_real_name:false,area:''});}
+  const base=formEntry();
+  if(!compute(base)){alert('السعر أو حجم العبوة مش مفهوم. مثال للعبوة: 900 مل أو 2x500مل أو 1 كجم');return;}
+  const data={product_id:pid2,store_id:sid2,...base,
+    observed_at:document.getElementById('fDate').value,
+    source:document.getElementById('fSource').value,
+    source_note:document.getElementById('fNote').value.trim(),
+    is_demo:false,updated_at:new Date().toISOString()};
+  if(editingId){
+    const e=DB.entries.find(x=>x.id===editingId);Object.assign(e,data);
+  }else{
+    DB.entries.push({id:uid(),created_at:new Date().toISOString(),...data});
+  }
+  save();
+  const tour=document.getElementById('fTour').checked;
+  const keep={store:sid2,date:data.observed_at,source:data.source};
+  ev.target.reset();editingId=null;
+  document.getElementById('saveBtn').textContent='حفظ السعر';
+  document.getElementById('cancelEdit').style.display='none';
+  document.getElementById('fDate').value=today();
+  render();
+  if(tour){document.getElementById('fStore').value=keep.store;
+    document.getElementById('fDate').value=keep.date;
+    document.getElementById('fSource').value=keep.source;
+    document.getElementById('fTour').checked=true;}
+  liveUpdate();
+});
+window.editEntry=id=>{
+  const e=DB.entries.find(x=>x.id===id);if(!e)return;
+  editingId=id;fillSelects();
+  document.getElementById('fProduct').value=e.product_id;
+  document.getElementById('fStore').value=e.store_id;
+  document.getElementById('fPrice').value=e.price;
+  document.getElementById('fPack').value=e.pack_size_text;
+  document.getElementById('fDiscountType').value=e.discount_type||'';
+  document.getElementById('fDiscountValue').value=e.discount_value??'';
+  document.getElementById('fDate').value=e.observed_at;
+  document.getElementById('fSource').value=e.is_demo?'in_store':e.source;
+  document.getElementById('fNote').value=e.source_note||'';
+  document.getElementById('saveBtn').textContent='حفظ التعديل';
+  document.getElementById('cancelEdit').style.display='';
+  document.getElementById('adminBox').open=true;
+  liveUpdate();window.scrollTo({top:document.getElementById('adminBox').offsetTop,behavior:'smooth'});
+};
+window.deleteEntry=id=>{
+  const e=DB.entries.find(x=>x.id===id);
+  if(!confirm(`حذف سعر ${prodName(e.product_id)} في ${storeName(e.store_id)} بتاريخ ${e.observed_at}؟`))return;
+  DB.entries=DB.entries.filter(x=>x.id!==id);save();render();
+};
+document.getElementById('cancelEdit').addEventListener('click',()=>{
+  editingId=null;document.getElementById('entryForm').reset();
+  document.getElementById('fDate').value=today();
+  document.getElementById('saveBtn').textContent='حفظ السعر';
+  document.getElementById('cancelEdit').style.display='none';liveUpdate();
+});
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='waffarly-prices-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById('importFile').addEventListener('change',ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  f.text().then(t=>{
+    const data=JSON.parse(t);
+    if(!Array.isArray(data.products)||!Array.isArray(data.stores)||!Array.isArray(data.entries))
+      throw new Error('bad format');
+    if(!confirm('الاستيراد هيستبدل البيانات الحالية في المتصفح ده. متأكد؟'))return;
+    DB=data;save();render();alert('تم الاستيراد.');
+  }).catch(()=>alert('الملف مش صالح. لازم يكون JSON مصدّر من وفّرلي.'));
+  ev.target.value='';
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('رجوع للبيانات التجريبية؟ الأسعار الحقيقية المدخلة في المتصفح ده هتتمسح. صدّر نسخة الأول لو محتاجها.'))return;
+  DB=seedDB();save();render();
+});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('adminQ').addEventListener('input',renderAdmin);
+document.getElementById('fDate').value=today();
+render();liveUpdate();
+</script></body></html>
