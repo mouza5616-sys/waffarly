@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <title>Waffarly — وفّرلي</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#f7f7f2;color:#17251b}
@@ -172,8 +174,8 @@ let editingId=null;
 function fillSelects(){
   const fp=document.getElementById('fProduct'),fs=document.getElementById('fStore');
   const pv=fp.value,sv=fs.value;
-  fp.innerHTML=DB.products.map(p=>`<option value="${p.id}">${esc(p.name_ar)}</option>`).join('');
-  fs.innerHTML=DB.stores.map(s=>`<option value="${s.id}">${esc(s.name_ar)}</option>`).join('');
+  fp.innerHTML=DB.products.map(p=>`<option value="${esc(p.id)}">${esc(p.name_ar)}</option>`).join('');
+  fs.innerHTML=DB.stores.map(s=>`<option value="${esc(s.id)}">${esc(s.name_ar)}</option>`).join('');
   if(pv)fp.value=pv; if(sv)fs.value=sv;
 }
 function renderAdmin(){
@@ -185,7 +187,7 @@ function renderAdmin(){
     <tr><th>المنتج</th><th>المتجر</th><th>السعر</th><th>العبوة</th><th>سعر الوحدة</th><th>التاريخ/المصدر</th><th></th></tr>
     ${list.map(e=>{const c=compute(e);return `<tr><td>${esc(prodName(e.product_id))}</td><td>${esc(storeName(e.store_id))}</td>
     <td>${fmt(e.price)} ج</td><td>${esc(e.pack_size_text)}</td><td>${c?fmt(c.unit_price)+' ج/'+c.base_unit:'—'}</td>
-    <td>${esc(e.observed_at)} · ${SOURCE_AR[e.source]||e.source} ${e.is_demo?'<span class="badge demo">تجريبي</span>':''}</td>
+    <td>${esc(e.observed_at)} · ${esc(SOURCE_AR[e.source]||e.source||'')} ${e.is_demo?'<span class="badge demo">تجريبي</span>':''}</td>
     <td><button type="button" class="secondary" onclick="editEntry('${e.id}')">تعديل</button>
     <button type="button" class="danger" onclick="deleteEntry('${e.id}')">حذف</button></td></tr>`;}).join('')}</table>`
     :'<p>لا توجد سجلات.</p>';
