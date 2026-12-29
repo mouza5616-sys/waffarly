@@ -1,0 +1,32 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f7f7f2;color:#17251b}
+header{padding:28px 20px;background:#176b3a;color:#fff}
+main{max-width:900px;margin:auto;padding:20px}
+input,select,textarea{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:12px;box-sizing:border-box;background:#fff}
+label{font-size:14px;font-weight:600;display:block;margin:10px 0 4px}
+button{padding:12px 18px;font-size:16px;border:0;border-radius:12px;background:#176b3a;color:#fff;cursor:pointer}
+button.secondary{background:#e8ece8;color:#17251b}
+button.danger{background:#b3261e}
+.note{background:#fff3cd;padding:12px;border-radius:12px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0001}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}
+.best{background:#e6f6ec;font-weight:700}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.demo{background:#fff3cd;color:#7a5b00}
+.badge.stale{background:#fde8e8;color:#b3261e}
+.badge.real{background:#e6f6ec;color:#176b3a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}table{font-size:13px}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.small{font-size:13px;color:#555}
+.warn{background:#fde8e8;color:#7a1a14;padding:10px;border-radius:12px}
+#livePrice{background:#e6f6ec;padding:10px;border-radius:12px;font-weight:700;margin-top:12px}
+details.card summary{cursor:pointer;font-size:20px;font-weight:700}
+[hidden]{display:none!important}
+.tablewrap{overflow-x:auto}
+button{min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #176b3a;outline-offset:2px}
+.tour-label{font-weight:400}
+.auto-width{width:auto}
+.import-label{padding:12px 18px;border-radius:12px;background:#e8ece8;color:#17251b;cursor:pointer;font-size:16px;display:inline-block;min-height:44px;box-sizing:border-box}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -90,13 +90,23 @@ def apply_discount(price, discount_type, discount_value):
         return None
     dtype = str(discount_type or "").strip().lower()
     dval = to_float(discount_value)
+    if price < 0:
+        return None
     if dtype == "percentage" and dval is not None:
-        return price * (1 - dval / 100)
+        return price * (1 - min(max(dval, 0.0), 100.0) / 100)
     if dtype == "fixed" and dval is not None:
-        return max(price - dval, 0.0)
+        return max(price - max(dval, 0.0), 0.0)
     if dtype == "buy1get1":
         return price / 2
     return price
+
+
+def safe_csv_cell(value):
+    """منع حقن صيغ CSV: خلية نصية تبدأ بـ = + - @ أو تاب/CR تتسبق بفاصلة عليا
+    عشان برامج الجداول تعرضها نصًا مش صيغة قابلة للتنفيذ."""
+    if isinstance(value, str) and value[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + value
+    return value
 
 
 def process_rows(rows):
@@ -146,7 +156,7 @@ def process_csv(input_csv, output_csv):
     with open(output_csv, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
-        writer.writerows(out)
+        writer.writerows({k: safe_csv_cell(v) for k, v in r.items()} for r in out)
     print(f"✅ تم حفظ الملف بنجاح: {output_csv} ({len(out)} صف)")
     seen = set()
     for r in out:
